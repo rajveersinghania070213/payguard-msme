@@ -1,0 +1,30 @@
+SURYODAYA HEAVY INDUSTRIES LIMITED
+Corporate Office: Suryodaya House, S.G. Highway, Ahmedabad, Gujarat – 380054
+CIN: L29299GJ1998PLC034211 | GSTIN: 24AAACS7412M1ZB
+
+PURCHASE ORDER
+
+PO Number: PO/BHI/2026/0451
+PO Date: {po_date_in}
+Supplier: Shree Ganesh Precision Components Pvt Ltd
+Supplier GSTIN: 27AAGCS4821K1Z4
+Supplier Address: Plot 42, MIDC Bhosari, Pune, Maharashtra – 411026
+Buyer: Suryodaya Heavy Industries Limited
+Buyer GSTIN: 24AAACS7412M1ZB
+Ship To: Plant 2 – Central Stores, Village Kheda, Sanand, Ahmedabad – 382110
+
+Line Items
+HSN | Description | Qty UOM | Rate | Taxable | GST%
+73269099 | Machined Steel Flange DN80 | 500 NOS | 1250.00 | 625000.00 | 18
+
+Taxable Value: 625000.00
+IGST: 112500.00
+CGST: 0.00
+SGST: 0.00
+Total: 737500.00
+Payment Terms: 30 days from date of receipt and GRN acceptance
+Credit Days: 30
+Delivery Destination: Plant 2 – Central Stores, Sanand, Ahmedabad
+
+Terms: Material to conform to drawing SGH-FLG-80 Rev C. Inspection at Plant 2 stores.
+Authorised Signatory: A. Bhatt, DGM Procurement

@@ -1,0 +1,19 @@
+GOVERNMENT OF INDIA – E-WAY BILL
+(Generated under Rule 138, CGST Rules 2017)
+
+E-Way Bill Number: 331092847156
+Generated Date: {challan_date_in}
+Valid Until: {eway_valid_until_in}
+PO Number: PO/KAC/2026/0788
+Challan Number: DC/LCW/2026/0912
+Supplier: Lakshmi CNC Works
+From GSTIN: 33AKQPL8834R1Z5
+Buyer: Kaveri Auto Components Limited
+To GSTIN: 33AAACK5620N1ZK
+Taxable Value: 92000.00
+Total Value: 107120.00
+Transporter Name: Kongu Logistics
+Vehicle Number: TN38 AB 5540
+Distance (km): 38
+
+Document Type: Delivery Challan

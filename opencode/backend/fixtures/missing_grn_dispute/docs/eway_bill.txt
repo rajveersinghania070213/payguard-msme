@@ -1,0 +1,19 @@
+GOVERNMENT OF INDIA – E-WAY BILL
+(Generated under Rule 138, CGST Rules 2017)
+
+E-Way Bill Number: 441028793115
+Generated Date: {challan_date_in}
+Valid Until: {eway_valid_until_in}
+PO Number: PO/NCIL/2026/0233
+Challan Number: VPP/DC/2026-27/0140
+Supplier: Vindhya Polymers & Packaging
+From GSTIN: 23ABJPV3391T1ZO
+Buyer: Narmada Cement & Infra Limited
+To GSTIN: 24AAACN9045P1Z1
+Taxable Value: 92000.00
+Total Value: 108560.00
+Transporter Name: Malwa Carriers
+Vehicle Number: MP09 HG 7788
+Distance (km): 412
+
+Document Type: Delivery Challan

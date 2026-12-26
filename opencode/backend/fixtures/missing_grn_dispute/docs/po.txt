@@ -1,0 +1,30 @@
+NARMADA CEMENT & INFRA LIMITED
+Narmada House, Ashram Road, Ahmedabad, Gujarat – 380009
+CIN: L26941GJ1996PLC029845 | GSTIN: 24AAACN9045P1Z1
+
+PURCHASE ORDER
+
+PO Number: PO/NCIL/2026/0233
+PO Date: {po_date_in}
+Supplier: Vindhya Polymers & Packaging
+Supplier GSTIN: 23ABJPV3391T1ZO
+Supplier Address: Plot 18, Sector III, Pithampur Industrial Area, Dhar, Madhya Pradesh – 454775
+Buyer: Narmada Cement & Infra Limited
+Buyer GSTIN: 24AAACN9045P1Z1
+Ship To: Kheda Grinding Unit – Gate 3 Stores, Kheda, Gujarat – 387411
+
+Line Items
+HSN | Description | Qty UOM | Rate | Taxable | GST%
+39232990 | PP Woven Sacks 50 kg (laminated) | 2000 NOS | 46.00 | 92000.00 | 18
+
+Taxable Value: 92000.00
+IGST @ 18%: 16560.00
+CGST @ 9%: 0.00
+SGST @ 9%: 0.00
+Total: 108560.00
+Payment Terms: 30 days from date of acceptance and GRN
+Credit Days: 30
+Delivery Destination: Kheda Grinding Unit – Gate 3 Stores, Kheda, Gujarat
+
+Specification: 50 kg laminated PP woven sacks, GSM 90 minimum, stitch strength 45 N min.
+Authorised Signatory: P. Trivedi, Manager – Procurement

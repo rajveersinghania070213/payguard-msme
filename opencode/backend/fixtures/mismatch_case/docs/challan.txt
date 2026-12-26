@@ -1,0 +1,28 @@
+LAKSHMI CNC WORKS
+SIDCO Industrial Estate, Kurichi, Coimbatore, Tamil Nadu – 641021
+GSTIN: 33AKQPL8834R1Z5 | Udyam Registration: UDYAM-TN-33-0045671
+
+DELIVERY CHALLAN cum GOODS RECEIPT NOTE
+
+Challan Number: DC/LCW/2026/0912
+Challan Date: {challan_date_in}
+PO Number: PO/KAC/2026/0788
+Supplier: Lakshmi CNC Works
+Supplier GSTIN: 33AKQPL8834R1Z5
+Buyer: Kaveri Auto Components Limited
+Buyer GSTIN: 33AAACK5620N1ZK
+Ship To: Plant 1 – Stores, Ambattur, Chennai
+
+Line Items
+HSN | Description | Qty UOM | Rate | Taxable | GST%
+76169990 | CNC Machined Aluminium Spacer 12mm | 950 PCS | 84.00 | 79800.00 | 18
+
+Total Quantity: 950 PCS
+E-Way Bill Number: 331092847156
+
+GRN Number: GRN/CBE/2026/4471
+GRN Date: {grn_date_in}
+Received By: K. Balaji, Stores Incharge (Plant 1)
+Receiver Signature: Signed by K. Balaji
+Receiver Stamp: Plant Stores Stamp affixed
+Remarks: 950 PCS received against PO quantity 1000 PCS. Balance 50 PCS short supplied; not received till date.

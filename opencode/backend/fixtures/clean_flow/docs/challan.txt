@@ -1,0 +1,28 @@
+SHREE GANESH PRECISION COMPONENTS PVT LTD
+Plot 42, MIDC Bhosari, Pune, Maharashtra – 411026
+GSTIN: 27AAGCS4821K1Z4 | Udyam Registration: UDYAM-MH-19-0012345
+
+DELIVERY CHALLAN cum GOODS RECEIPT NOTE
+
+Challan Number: SG/DC/2026/2291
+Challan Date: {challan_date_in}
+PO Number: PO/BHI/2026/0451
+Supplier: Shree Ganesh Precision Components Pvt Ltd
+Supplier GSTIN: 27AAGCS4821K1Z4
+Buyer: Suryodaya Heavy Industries Limited
+Buyer GSTIN: 24AAACS7412M1ZB
+Ship To: Plant 2 – Central Stores, Sanand, Ahmedabad
+
+Line Items
+HSN | Description | Qty UOM | Rate | Taxable | GST%
+73269099 | Machined Steel Flange DN80 | 500 NOS | 1250.00 | 625000.00 | 18
+
+Total Quantity: 500 NOS
+E-Way Bill Number: 391827465012
+
+GRN Number: GRN/2026/88412
+GRN Date: {grn_date_in}
+Received By: R. Kulkarni, Stores Officer (Plant 2)
+Receiver Signature: Signed by R. Kulkarni
+Receiver Stamp: Plant Stores Stamp affixed
+Remarks: Accepted in good condition; 500 NOS verified against PO/BHI/2026/0451.

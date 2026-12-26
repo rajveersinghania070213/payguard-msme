@@ -1,0 +1,26 @@
+[
+  {
+    "thread_id": "thr-vindhya-0233",
+    "message_id": "msg-vpp-001",
+    "channel": "EMAIL",
+    "direction": "INBOUND",
+    "sender": "ap@narmadacement.in",
+    "sender_name": "R. Deshmukh, Accounts Payable Shared Services",
+    "recipient": "sales@vindhyapolymers.in",
+    "subject": "RE: Invoice VPP/TI/2026-27/0142 against PO/NCIL/2026/0233",
+    "received_offset_days": -6,
+    "body": "Dear Sir,\n\nWe acknowledge receipt of your invoice VPP/TI/2026-27/0142 dated {invoice_date_in} for 2,000 PP woven sacks against PO/NCIL/2026/0233.\n\nOur stores team has confirmed that the vehicle was unloaded at the Kheda Grinding Unit, however the quality team has observed torn bags and low GSM in the supplied lot. The consignment is under quality hold and no GRN has been raised yet. Kindly do not escalate to our accounts team until the quality inspection is closed.\n\nRegards,\nR. Deshmukh\nAccounts Payable Shared Services\nNarmada Cement & Infra Limited"
+  },
+  {
+    "thread_id": "thr-vindhya-0233",
+    "message_id": "msg-vpp-002",
+    "channel": "WHATSAPP",
+    "direction": "INBOUND",
+    "sender": "+91 98790 22140",
+    "sender_name": "Plant Stores Desk, Kheda Grinding Unit",
+    "recipient": "+91 94250 33871",
+    "subject": "WhatsApp message",
+    "received_offset_days": -3,
+    "body": "Sir, 14 bags torn during unloading. Quality team testing GSM and stitch strength. GRN blocked till report. Account team not aware of this lot."
+  }
+]

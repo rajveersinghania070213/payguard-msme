@@ -1,0 +1,1 @@
+"""Golden MSME fixtures package."""

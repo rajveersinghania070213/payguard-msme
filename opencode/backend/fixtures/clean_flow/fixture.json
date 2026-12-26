@@ -1,0 +1,66 @@
+{
+  "fixture_id": "clean_flow",
+  "title": "Clean 3-way match — Shree Ganesh Precision → Suryodaya Heavy Industries",
+  "story": "Pune precision machinist supplies machined steel flanges to an Ahmedabad heavy-engineering plant. PO, signed GRN-stamped challan, E-Way Bill and Tax Invoice all agree; buyer AP has booked the invoice in SAP.",
+  "supplier": {
+    "name": "Shree Ganesh Precision Components Pvt Ltd",
+    "gstin": "27AAGCS4821K1Z4",
+    "state_code": "27",
+    "udyam_number": "UDYAM-MH-19-0012345",
+    "udyam_registered_on": "2021-06-14",
+    "contact_email": "accounts@shreeganeshprecision.in",
+    "contact_phone": "+91 98220 41185",
+    "address": "Plot 42, MIDC Bhosari, Pune, Maharashtra – 411026"
+  },
+  "buyer": {
+    "name": "Suryodaya Heavy Industries Limited",
+    "gstin": "24AAACS7412M1ZB",
+    "state_code": "24",
+    "state_name": "Gujarat",
+    "ap_email": "ap.sharedservices@suryodayahi.in",
+    "ap_whatsapp": "+91 98250 77012",
+    "credit_days": 30,
+    "has_written_agreement": true
+  },
+  "case": {
+    "case_no": "PG-2026-001",
+    "invoice_number": "SG/INV/2026-27/0187",
+    "po_number": "PO/BHI/2026/0451",
+    "eway_bill_number": "391827465012",
+    "credit_days": 30,
+    "has_written_agreement": true,
+    "taxable_value": 625000.0,
+    "total_value": 737500.0,
+    "offsets": {
+      "po_date": -25,
+      "challan_date": -16,
+      "invoice_date": -16,
+      "grn_date": -15,
+      "delivery_date": -16,
+      "acceptance_date": -16,
+      "expected_payment_date": 10,
+      "eway_valid_until": -12
+    }
+  },
+  "documents": [
+    {"doc_type": "PO", "file_name": "PO_BHI_2026_0451.txt", "path": "docs/po.txt", "mime_type": "text/plain"},
+    {"doc_type": "CHALLAN_GRN", "file_name": "DC_GRN_SG_2291.txt", "path": "docs/challan.txt", "mime_type": "text/plain"},
+    {"doc_type": "EWAY_BILL", "file_name": "EWB_391827465012.txt", "path": "docs/eway_bill.txt", "mime_type": "text/plain"},
+    {"doc_type": "TAX_INVOICE", "file_name": "INV_SG_0187.txt", "path": "docs/invoice.txt", "mime_type": "text/plain"}
+  ],
+  "threads_file": "threads.json",
+  "expected": {
+    "match_verdict": "PASS",
+    "blocker_ids": [],
+    "status_after_ingest": "CLEARED",
+    "status_after_reply": "AP_BOOKED",
+    "dispute_kind": null,
+    "requires_dispute_draft": false,
+    "followup_milestone": "MID_CYCLE",
+    "thread_extraction": {
+      "grn_number": "GRN/2026/88412",
+      "sap_booking_id": "5100892341",
+      "expected_payment_offset_days": 10
+    }
+  }
+}

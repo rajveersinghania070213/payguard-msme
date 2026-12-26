@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Surfaces */
+  --color-canvas: #f5f6f3;
+  --color-doc-canvas: #ebf0ee;
+  --color-surface: #ffffff;
+  --color-border: #e2e5e1;
+
+  /* Brand anchors */
+  --color-petrol: #0c353c;
+  --color-pine: #146664;
+  --color-pine-soft: #e6f2f1;
+  --color-pine-dark: #0e4d4a;
+
+  /* Warm metals & semantics */
+  --color-copper: #c25e32;
+  --color-copper-soft: #fbf0ea;
+  --color-champagne: #e5c287;
+  --color-champagne-soft: #fdf6e8;
+  --color-steel: #335c75;
+  --color-steel-soft: #ebf2f6;
+  --color-ochre: #b7791f;
+  --color-brick: #b83b48;
+  --color-brick-soft: #fbf0f1;
+
+  /* Ink */
+  --color-ink: #102024;
+  --color-ink-muted: #4a5d61;
+  --color-ink-subtle: #6e8084;
+
+  /* Elevation */
+  --shadow-card: 0 2px 6px rgba(12, 53, 60, 0.04), 0 10px 28px rgba(12, 53, 60, 0.06);
+  --shadow-float: 0 18px 44px rgba(12, 53, 60, 0.14);
+  --shadow-copper: 0 10px 26px rgba(194, 94, 50, 0.28);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: #f5f6f3;
+  color: #102024;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background: rgba(20, 102, 100, 0.2);
+  color: #0c353c;
+}
+
+/* Slim neutral scrollbars (native scroll stays crisp on workspace routes) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(12, 53, 60, 0.28) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: rgba(12, 53, 60, 0.24);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(12, 53, 60, 0.4);
+  background-clip: content-box;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* 3% SVG grain to eliminate gradient banding */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  mix-blend-mode: overlay;
+}
+
+/* ── SpotlightCard: cursor-tracked champagne/sea-pine border sheen ── */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    460px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spot-color, rgba(229, 194, 135, 0.22)),
+    transparent 62%
+  );
+}
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    320px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    var(--spot-border, rgba(255, 255, 255, 0.65)),
+    transparent 60%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.spotlight-card:hover::before,
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Landing ambient motion (pure CSS, GPU-only, disabled on reduced motion) ── */
+@keyframes pg-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(calc(var(--tilt, 0deg) + 1.1deg));
+  }
+}
+@keyframes pg-dash {
+  to {
+    stroke-dashoffset: -240;
+  }
+}
+@keyframes pg-breathe {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+@keyframes pg-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+@keyframes pg-ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+@keyframes pg-scan {
+  0% {
+    top: 4%;
+  }
+  100% {
+    top: 94%;
+  }
+}
+@keyframes pg-dash-flow {
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+
+.pg-float {
+  animation: pg-float 7s ease-in-out infinite;
+}
+.pg-dash {
+  stroke-dasharray: 8 10;
+  animation: pg-dash 6s linear infinite;
+}
+.pg-breathe {
+  animation: pg-breathe 5s ease-in-out infinite;
+}
+.pg-shimmer {
+  background: linear-gradient(100deg, transparent 20%, rgba(229, 194, 135, 0.35) 50%, transparent 80%);
+  background-size: 200% 100%;
+  animation: pg-shimmer 2.8s linear infinite;
+}
+.pg-pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: currentColor;
+  animation: pg-ping-soft 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.pg-connector {
+  stroke-dasharray: 5 7;
+  animation: pg-dash-flow 4.2s linear infinite;
+}
+
+/* Perspective helpers for GSAP 3D scenes */
+.pg-scene-3d {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+.pg-card-3d {
+  transform-style: preserve-3d;
+  will-change: transform, opacity, filter;
+}
+
+/* Hide horizontal overflow on landing only */
+.pg-landing {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg-float,
+  .pg-dash,
+  .pg-breathe,
+  .pg-shimmer,
+  .pg-pulse-dot::after,
+  .pg-connector {
+    animation: none !important;
+  }
+  .spotlight-card::before,
+  .spotlight-card::after {
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  /* Static, readable fallbacks when GSAP/Lenis choreography is disabled */
+  .deck-problems {
+    position: relative !important;
+    inset: auto !important;
+    display: grid !important;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .deck-problem {
+    position: relative !important;
+    width: 100% !important;
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+  .deck-solutions,
+  .deck-solution {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .portal-frame {
+    transform: none !important;
+  }
+  .portal-scan {
+    display: none !important;
+  }
+  .pipeline-viewport {
+    overflow-x: auto !important;
+  }
+  .pipeline-card {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

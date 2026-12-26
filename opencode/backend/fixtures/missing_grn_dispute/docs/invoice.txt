@@ -1,0 +1,33 @@
+VINDHYA POLYMERS & PACKAGING
+Plot 18, Sector III, Pithampur Industrial Area, Dhar, Madhya Pradesh – 454775
+GSTIN: 23ABJPV3391T1ZO | Udyam Registration: UDYAM-MP-23-0067812
+Udyam Number: UDYAM-MP-23-0067812
+Udyam Registered On: 05-11-2020
+
+TAX INVOICE
+
+Invoice Number: VPP/TI/2026-27/0142
+Invoice Date: {invoice_date_in}
+PO Number: PO/NCIL/2026/0233
+Challan Number: VPP/DC/2026-27/0140
+Supplier: Vindhya Polymers & Packaging
+Supplier GSTIN: 23ABJPV3391T1ZO
+Buyer: Narmada Cement & Infra Limited
+Buyer GSTIN: 24AAACN9045P1Z1
+Place of Supply: Gujarat (24)
+
+Line Items
+HSN | Description | Qty UOM | Rate | Taxable | GST%
+39232990 | PP Woven Sacks 50 kg (laminated) | 2000 NOS | 46.00 | 92000.00 | 18
+
+Taxable Value: 92000.00
+IGST @ 18%: 16560.00
+CGST @ 9%: 0.00
+SGST @ 9%: 0.00
+Total: 108560.00
+E-Way Bill Number: 441028793115
+Credit Days: 30
+
+Declaration: We declare that the goods described are in conformity with the purchase order and GST law.
+Bank Details: Bank of India, Current A/c 044120110001234, IFSC BKID0009520
+Authorised Signatory: N. Vyas, Partner

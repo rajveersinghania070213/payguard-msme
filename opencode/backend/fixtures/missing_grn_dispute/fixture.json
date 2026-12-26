@@ -1,0 +1,59 @@
+{
+  "fixture_id": "missing_grn_dispute",
+  "title": "Missing GRN + silent quality dispute — Vindhya Polymers → Narmada Cement & Infra",
+  "story": "Indore woven-sack manufacturer dispatches 2,000 bags to a Gujarat cement grinding unit. Goods were unloaded but the buyer's quality team put the lot on hold (torn bags, low GSM) and never raised a GRN; AP email and a plant WhatsApp message reveal the silent dispute.",
+  "supplier": {
+    "name": "Vindhya Polymers & Packaging",
+    "gstin": "23ABJPV3391T1ZO",
+    "state_code": "23",
+    "udyam_number": "UDYAM-MP-23-0067812",
+    "udyam_registered_on": "2020-11-05",
+    "contact_email": "sales@vindhyapolymers.in",
+    "contact_phone": "+91 94250 33871",
+    "address": "Plot 18, Sector III, Pithampur Industrial Area, Dhar, Madhya Pradesh – 454775"
+  },
+  "buyer": {
+    "name": "Narmada Cement & Infra Limited",
+    "gstin": "24AAACN9045P1Z1",
+    "state_code": "24",
+    "state_name": "Gujarat",
+    "ap_email": "ap@narmadacement.in",
+    "ap_whatsapp": "+91 98790 22140",
+    "credit_days": 30,
+    "has_written_agreement": true
+  },
+  "case": {
+    "case_no": "PG-2026-003",
+    "invoice_number": "VPP/TI/2026-27/0142",
+    "po_number": "PO/NCIL/2026/0233",
+    "eway_bill_number": "441028793115",
+    "credit_days": 30,
+    "has_written_agreement": true,
+    "taxable_value": 92000.0,
+    "total_value": 108560.0,
+    "offsets": {
+      "po_date": -20,
+      "challan_date": -9,
+      "invoice_date": -9,
+      "delivery_date": -9,
+      "acceptance_date": -9,
+      "eway_valid_until": -7
+    }
+  },
+  "documents": [
+    {"doc_type": "PO", "file_name": "PO_NCIL_2026_0233.txt", "path": "docs/po.txt", "mime_type": "text/plain"},
+    {"doc_type": "CHALLAN_GRN", "file_name": "DC_VPP_2026_0140.txt", "path": "docs/challan.txt", "mime_type": "text/plain"},
+    {"doc_type": "EWAY_BILL", "file_name": "EWB_441028793115.txt", "path": "docs/eway_bill.txt", "mime_type": "text/plain"},
+    {"doc_type": "TAX_INVOICE", "file_name": "INV_VPP_0142.txt", "path": "docs/invoice.txt", "mime_type": "text/plain"}
+  ],
+  "threads_file": "threads.json",
+  "expected": {
+    "match_verdict": "FAIL",
+    "blocker_ids": ["GRN_PRESENT", "GRN_SIGNED_STAMPED"],
+    "status_after_ingest": "BLOCKED",
+    "status_after_reply": "DISPUTE_FLAGGED",
+    "dispute_kind": "QUALITY_HOLD",
+    "requires_dispute_draft": true,
+    "followup_milestone": "POST_DELIVERY"
+  }
+}

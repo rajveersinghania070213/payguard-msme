@@ -1,0 +1,60 @@
+{
+  "fixture_id": "mismatch_case",
+  "title": "Rate / HSN / quantity mismatch firewall block — Lakshmi CNC Works → Kaveri Auto Components",
+  "story": "Coimbatore CNC job-shop bills an intra-state Tamil Nadu buyer at ₹92 instead of the PO rate of ₹84, uses a wrong HSN, bills 1,000 pcs against a 950 pcs GRN, and computes CGST/SGST on the old base. Pre-submission firewall blocks submission.",
+  "supplier": {
+    "name": "Lakshmi CNC Works",
+    "gstin": "33AKQPL8834R1Z5",
+    "state_code": "33",
+    "udyam_number": "UDYAM-TN-33-0045671",
+    "udyam_registered_on": "2022-03-02",
+    "contact_email": "accounts@lakshmicncworks.in",
+    "contact_phone": "+91 98422 71093",
+    "address": "SIDCO Industrial Estate, Kurichi, Coimbatore, Tamil Nadu – 641021"
+  },
+  "buyer": {
+    "name": "Kaveri Auto Components Limited",
+    "gstin": "33AAACK5620N1ZK",
+    "state_code": "33",
+    "state_name": "Tamil Nadu",
+    "ap_email": "ap@kaveriauto.in",
+    "ap_whatsapp": "+91 90031 44820",
+    "credit_days": 30,
+    "has_written_agreement": true
+  },
+  "case": {
+    "case_no": "PG-2026-002",
+    "invoice_number": "LCW/TI/2026-27/0311",
+    "po_number": "PO/KAC/2026/0788",
+    "eway_bill_number": "331092847156",
+    "credit_days": 30,
+    "has_written_agreement": true,
+    "taxable_value": 92000.0,
+    "total_value": 107120.0,
+    "offsets": {
+      "po_date": -18,
+      "challan_date": -5,
+      "invoice_date": -5,
+      "grn_date": -4,
+      "delivery_date": -5,
+      "acceptance_date": -5,
+      "eway_valid_until": -3
+    }
+  },
+  "documents": [
+    {"doc_type": "PO", "file_name": "PO_KAC_2026_0788.txt", "path": "docs/po.txt", "mime_type": "text/plain"},
+    {"doc_type": "CHALLAN_GRN", "file_name": "DC_GRN_LCW_0912.txt", "path": "docs/challan.txt", "mime_type": "text/plain"},
+    {"doc_type": "EWAY_BILL", "file_name": "EWB_331092847156.txt", "path": "docs/eway_bill.txt", "mime_type": "text/plain"},
+    {"doc_type": "TAX_INVOICE", "file_name": "INV_LCW_0311.txt", "path": "docs/invoice.txt", "mime_type": "text/plain"}
+  ],
+  "threads_file": "threads.json",
+  "expected": {
+    "match_verdict": "FAIL",
+    "blocker_ids": ["LINE_1_HSN", "LINE_1_QTY", "LINE_1_RATE", "TAX_MATH", "INVOICE_WITHIN_PO_VALUE"],
+    "status_after_ingest": "BLOCKED",
+    "status_after_reply": "BLOCKED",
+    "dispute_kind": null,
+    "requires_dispute_draft": false,
+    "followup_milestone": "POST_DELIVERY"
+  }
+}

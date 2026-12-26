@@ -1,0 +1,26 @@
+[
+  {
+    "thread_id": "thr-shreeganesh-0451",
+    "message_id": "msg-sgh-001",
+    "channel": "EMAIL",
+    "direction": "INBOUND",
+    "sender": "ap.sharedservices@suryodayahi.in",
+    "sender_name": "S. Menon, Accounts Payable Shared Services",
+    "recipient": "accounts@shreeganeshprecision.in",
+    "subject": "RE: Invoice SG/INV/2026-27/0187 against PO/BHI/2026/0451",
+    "received_offset_days": -3,
+    "body": "Dear Team,\n\nYour invoice SG/INV/2026-27/0187 (Rs. 7,37,500) against PO/BHI/2026/0451 has been verified. GRN/2026/88412 is posted in SAP and the invoice is booked under SAP document 5100892341 on {grn_date_in}. Payment is scheduled in the upcoming payment run expected on {expected_payment_date_in}.\n\nPlease share your bank confirmation letter if not already on file.\n\nRegards,\nS. Menon\nAccounts Payable Shared Services\nSuryodaya Heavy Industries Limited"
+  },
+  {
+    "thread_id": "thr-shreeganesh-0451",
+    "message_id": "msg-sgh-002",
+    "channel": "WHATSAPP",
+    "direction": "INBOUND",
+    "sender": "+91 98250 77012",
+    "sender_name": "Plant 2 Stores Desk",
+    "recipient": "+91 98220 41185",
+    "subject": "WhatsApp message",
+    "received_offset_days": -5,
+    "body": "Sir, GRN 88412 posted yesterday for flanges. Invoice forwarded to finance for payment run."
+  }
+]

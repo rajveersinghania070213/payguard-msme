@@ -1,0 +1,30 @@
+# PayGuard MSME — backend dependencies (Python 3.11+) — 100% free / zero-subscription stack
+# Agents & structured extraction
+google-adk>=2.17.0
+google-genai>=3.12.0
+litellm>=1.75.0            # routes ADK to local Ollama via ollama_chat/* (free, no key)
+fastmcp>=4.2.0
+# API & persistence
+fastapi>=0.168.0
+uvicorn[standard]>=0.58.0
+pydantic>=2.14.0
+pydantic-settings>=2.16.0
+sqlalchemy[asyncio]>=2.1.0
+aiosqlite>=0.22.0
+python-multipart>=0.0.37
+python-dotenv>=1.2.0
+# Local OCR + PDF (free)
+pypdf>=7.4.0
+pypdfium2>=4.30.0
+pillow>=10.4.0
+rapidocr-onnxruntime>=1.4.0   # ONNX CPU OCR for scanned invoices / photos (no API key)
+reportlab>=5.1.0             # Evidence Pack PDF
+# Free automation + integrations (SMTP/IMAP stdlib, Telegram Bot API & Tally XML via httpx)
+httpx>=0.29.0
+apscheduler>=3.11,<4         # in-process scheduler (no Redis/Celery)
+watchdog>=4.0.0              # local CSV accounting inbox watcher
+# Tests
+pytest>=9.2.0
+pytest-asyncio>=1.5.0
+# Optional: local Hindi/Hinglish voice-note transcription (₹0, CPU)
+# faster-whisper>=1.1.0

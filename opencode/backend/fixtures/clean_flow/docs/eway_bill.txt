@@ -1,0 +1,20 @@
+GOVERNMENT OF INDIA – E-WAY BILL
+(Generated under Rule 138, CGST Rules 2017)
+
+E-Way Bill Number: 391827465012
+Generated Date: {challan_date_in}
+Valid Until: {eway_valid_until_in}
+PO Number: PO/BHI/2026/0451
+Challan Number: SG/DC/2026/2291
+Supplier: Shree Ganesh Precision Components Pvt Ltd
+From GSTIN: 27AAGCS4821K1Z4
+Buyer: Suryodaya Heavy Industries Limited
+To GSTIN: 24AAACS7412M1ZB
+Taxable Value: 625000.00
+Total Value: 737500.00
+Transporter Name: Shree Ram Roadlines
+Vehicle Number: RJ14 GT 4421
+Distance (km): 612
+
+Document Type: Delivery Challan
+Consignment Value: 737500.00
