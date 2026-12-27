@@ -30,6 +30,7 @@ import shutil
 import threading
 import time
 import uuid
+import weakref
 from contextlib import asynccontextmanager, contextmanager
 from contextvars import ContextVar, Token
 from dataclasses import dataclass, field
@@ -307,6 +308,25 @@ _ENGINES_LOCK = threading.RLock()
 # identity (not just the URL) means a workspace DB that is deleted/reset on disk while the
 # backend is running is detected and re-initialised on the next request instead of 500ing.
 _SCHEMA_READY: dict[str, tuple[int, int]] = {}
+# Per-(event loop, db_url) locks so concurrent first requests for the same brand-new workspace
+# do not race CREATE TABLE against each other (one request creates the schema, the rest wait and
+# reuse it). Keyed weakly by loop so tests that spin up several `asyncio.run(...)` loops stay isolated.
+_SCHEMA_LOCKS: "weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, dict[str, asyncio.Lock]]" = (
+    weakref.WeakKeyDictionary()
+)
+
+
+def _schema_lock(db_url: str) -> asyncio.Lock:
+    loop = asyncio.get_running_loop()
+    locks = _SCHEMA_LOCKS.get(loop)
+    if locks is None:
+        locks = {}
+        _SCHEMA_LOCKS[loop] = locks
+    lock = locks.get(db_url)
+    if lock is None:
+        lock = asyncio.Lock()
+        locks[db_url] = lock
+    return lock
 
 
 def _db_file_stamp(path: Path) -> tuple[int, int] | None:
@@ -346,27 +366,43 @@ def _engine_for(db_url: str) -> tuple[AsyncEngine, async_sessionmaker[AsyncSessi
         return eng, maker
 
 
-async def _ensure_schema(ws: WorkspaceContext) -> None:
-    stamp = _db_file_stamp(ws.db_path)
-    if stamp is not None and _SCHEMA_READY.get(ws.db_url) == stamp:
-        return
+async def _create_schema(ws: WorkspaceContext) -> None:
+    """Create every missing table/index for `ws` (SQLAlchemy `create_all` is checkfirst)."""
     import models  # noqa: F401  (register mappers)
 
     from database import Base
 
-    try:
-        async with ws.engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
-    except Exception:
-        # A concurrent first request may have created the tables already; retry once.
-        await asyncio.sleep(0.05)
-        async with ws.engine.begin() as conn:
-            await conn.run_sync(Base.metadata.create_all)
-    fresh = _db_file_stamp(ws.db_path)
-    if fresh is not None:
-        _SCHEMA_READY[ws.db_url] = fresh
-    else:  # e.g. in-memory DBs without a file on disk
-        _SCHEMA_READY.pop(ws.db_url, None)
+    async with ws.engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+
+
+async def _ensure_schema(ws: WorkspaceContext) -> None:
+    stamp = _db_file_stamp(ws.db_path)
+    if stamp is not None and _SCHEMA_READY.get(ws.db_url) == stamp:
+        return
+    async with _schema_lock(ws.db_url):
+        # Re-check inside the lock: a parallel first request may have just initialised the DB.
+        stamp = _db_file_stamp(ws.db_path)
+        if stamp is not None and _SCHEMA_READY.get(ws.db_url) == stamp:
+            return
+        last_exc: Exception | None = None
+        for attempt in range(3):
+            try:
+                await _create_schema(ws)
+                last_exc = None
+                break
+            except Exception as exc:
+                # Another process/connection may have created the tables first (checkfirst race);
+                # retry briefly so a cross-process first boot does not surface as a 500.
+                last_exc = exc
+                await asyncio.sleep(0.05 * (attempt + 1))
+        if last_exc is not None:
+            raise last_exc
+        fresh = _db_file_stamp(ws.db_path)
+        if fresh is not None:
+            _SCHEMA_READY[ws.db_url] = fresh
+        else:  # e.g. in-memory DBs without a file on disk
+            _SCHEMA_READY.pop(ws.db_url, None)
 
 
 async def _open_at(meta_raw: dict[str, Any], data_dir: Path, *, ensure_watcher: bool = True) -> WorkspaceContext:

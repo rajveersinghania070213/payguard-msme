@@ -908,3 +908,52 @@ def test_workspace_database_is_reinitialised_after_out_of_band_reset(client, iso
     assert client.get("/api/dashboard", headers=headers).json()["case_count"] == 0
     assert _seed(client, headers, ingest=False)["seeded"]
     assert client.get("/api/dashboard", headers=headers).json()["case_count"] == 3
+
+
+def test_concurrent_first_requests_initialise_schema_without_race(isolated_workspaces, monkeypatch):
+    """A brand-new workspace's dashboard fires several API calls at once; schema init must be single-flight."""
+    from sqlalchemy import text
+
+    import workspaces as ws_mod
+
+    wid = _uid("ws-race")
+    isolated_workspaces.headers(wid)  # registers the workspace for guaranteed cleanup
+
+    real_create = ws_mod._create_schema
+    create_calls: list[str] = []
+
+    async def slow_create(ws):
+        # Widen the window between "stamp not ready" and "tables created" so a missing lock races.
+        create_calls.append(ws.id)
+        await asyncio.sleep(0.05)
+        await real_create(ws)
+
+    monkeypatch.setattr(ws_mod, "_create_schema", slow_create)
+
+    async def scenario():
+        return await asyncio.gather(
+            *[
+                ws_mod.open_workspace(
+                    wid,
+                    email="race@msme.test",
+                    name="Race Owner",
+                    company="Race Works",
+                    ensure_watcher=False,
+                )
+                for _ in range(8)
+            ],
+            return_exceptions=True,
+        )
+
+    results = asyncio.run(scenario())
+    errors = [r for r in results if isinstance(r, BaseException)]
+    assert errors == [], [repr(e) for e in errors]
+    assert create_calls == [wid], f"schema creation ran {len(create_calls)} times, expected 1"
+    ws = results[0]
+
+    async def count_cases() -> int:
+        async with ws.engine.connect() as conn:
+            return int((await conn.execute(text("SELECT COUNT(*) FROM invoice_cases"))).scalar_one())
+
+    # All core tables exist and the fresh workspace has zero rows.
+    assert asyncio.run(count_cases()) == 0
